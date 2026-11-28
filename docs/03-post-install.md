@@ -32,7 +32,7 @@ VRR fix 这一步不能省：本仓库的陀螺仪补丁依赖它设置的一个
 在桌面模式打开 Konsole：
 
 ```bash
-git clone https://github.com/<你的账号>/claw8ex-steamos.git
+git clone https://github.com/Jin-git-hub/claw8ex-steamos.git
 cd claw8ex-steamos
 bash fixes/setup.sh
 ```

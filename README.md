@@ -43,7 +43,7 @@ English summary: [README.en.md](README.en.md)
 
 ```bash
 # 掌机桌面模式的 Konsole 里
-git clone https://github.com/<你的账号>/claw8ex-steamos.git
+git clone https://github.com/Jin-git-hub/claw8ex-steamos.git
 cd claw8ex-steamos
 bash fixes/setup.sh
 ```

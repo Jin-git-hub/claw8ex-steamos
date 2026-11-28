@@ -39,7 +39,7 @@ Details, verification status and how to undo each one: [docs/04-fixes.md](docs/0
 3. Install Decky Loader and ClawDeck (XeSS XMX driver + VRR fix, reboot), then in Desktop Mode:
 
 ```bash
-git clone https://github.com/<your-account>/claw8ex-steamos.git
+git clone https://github.com/Jin-git-hub/claw8ex-steamos.git
 cd claw8ex-steamos
 bash fixes/setup.sh
 ```

@@ -1,0 +1,20 @@
+# never commit images, firmware, packages, binaries or keys
+*.img
+*.img.bz2
+*.zip
+*.zst
+*.pkg.tar.*
+*.bin
+uhb
+kit.zip
+PluginLoader
+*_key
+*_key.pub
+known_hosts
+id_*
+*.pem
+__pycache__/
+*.pyc
+.DS_Store
+*.log
+notes/

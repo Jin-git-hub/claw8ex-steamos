@@ -110,6 +110,7 @@ Steam 界面里的 `SystemPerfStore` 有 `SetVRREnabled`、`SetFPSLimitEnabled` 
 ## 其他零散事实
 
 - 3.8.14 恢复镜像：内核 6.16；有 `ipheth` 驱动和 `libimobiledevice` 的客户端工具，没有 `usbmuxd` 后台程序；没有本机的 Wi-Fi 固件
+- Valve 3.8 软件源里的 6.16 内核包（核对的是 `linux-neptune-616-6.16.7.valve1-1`）带有 `rndis_host`、`cdc_ether`、`cdc_ncm`、`cdc_eem`、`cdc_mbim`、`ipheth`、`r8152`、`ax88179_178a`、`asix` 等 USB 网卡驱动。恢复镜像里具体是哪一个 6.16 小版本没有确认
 - 安装后的分区：`nvme0n1p1` esp，`p2`/`p3` efi-A/B（`EFI/steamos/grub.cfg`），`p4`/`p5` rootfs，`p6`/`p7` var，`p8` home
 - 内置硬盘系统的日志：home 分区的 `.steamos/offload/var/log/journal`
 - 换显卡驱动（Mesa 26.3.0 → 26.3.1）后，每个游戏的着色器缓存都会重新处理一遍

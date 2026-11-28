@@ -53,7 +53,7 @@ The script refuses to run on anything but an MS-1T91 and stops without changing 
 | The four kernel parameters, text-console install, update to 3.10 | done once on the unit |
 | `image/patch_image.py` | output checked at file level (3 boot lines changed in place, FAT intact, `--undo` restores the original image byte for byte); **not boot-tested**. The actual install used a hand-edited `grub.cfg`. |
 | Writing the stick on Windows or Linux | not tested (macOS `dd` was used) |
-| iPhone USB tethering during install | tested; Android tethering and USB Ethernet not tested |
+| Getting online during install | iPhone USB tethering tested. Android tethering and USB Ethernet **not tested**; only checked that the installer's kernel package ships the drivers (`rndis_host`, `cdc_ether`, `cdc_ncm`, `r8152`, `ax88179_178a`) |
 | Each fix | tested on the unit, see docs/04-fixes.md |
 | `fixes/setup.sh` | run on the already set-up unit (every item recognised and skipped); the refusal without ClawDeck and the `udev-hid-bpf` download were exercised in a sandbox; **not run end to end on a fresh install** |
 | Fixes surviving a SteamOS update | **not verified**; no update has arrived since the install |

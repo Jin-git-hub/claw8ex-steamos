@@ -84,14 +84,22 @@ Windows 上把 `python3` 换成 `py`。成功时会显示找到 3 行启动项�
 
 macOS 写完后可能弹出"此磁盘不可读"，点"推出"即可，不要点"初始化"。
 
-## 5. 如果要用 iPhone 联网，再准备一个文件
+## 5. 如果要用 iPhone 联网，往 U 盘里再放两个文件
 
-3.8.14 的安装环境里有 iPhone 网络共享的驱动，但缺少配对用的后台程序 `usbmuxd`。需要把它带进去：
+3.8.14 的安装环境里有 iPhone 网络共享的驱动，但缺少配对用的后台程序 `usbmuxd`。需要把它带进去。
 
 1. 从 Valve 的软件源下载这个包（约 36 KB）：
    https://steamdeck-packages.steamos.cloud/archlinux-mirror/extra-3.8/os/x86_64/usbmuxd-1.1.1-4-x86_64.pkg.tar.zst
    SHA-256：`1a51644531fb305d9d7d9e7bb7e1ddf7c9d11b17be7117690199d08e49df978f`
-2. 把它改名为 `usbmuxd.pkg.tar.zst`，和本仓库的 `install/iphone-net.sh` 一起放到**另一个** FAT32 或 exFAT 格式的 U 盘上。
+2. 把它**改名为 `usbmuxd.pkg.tar.zst`**（脚本按这个名字找）。
+3. 把它和本仓库的 `install/iphone-net.sh` 一起，拷进**安装 U 盘上名为 `efi` 的那个分区**的根目录。就是做法 B 里放 `grub.cfg` 的那个 FAT 分区，是 U 盘上的第 2 个分区。
+   - macOS（实测）：写完盘后重新插入 U 盘，`efi` 分区会自动出现在访达里；没有出现就 `diskutil list` 找到它再 `diskutil mount /dev/diskNs2`。拷完后推出
+   - Linux：`sudo mount /dev/sdX2 /mnt`，拷进去，`sudo umount /mnt`。未实测
+   - Windows：这个分区可能不会自动分配盘符。未实测；不行的话改用下面的备选办法
+
+往这个分区里多放两个文件不影响 U 盘启动。
+
+**备选办法（未实测）**：把这两个文件放到另一个 FAT32 格式的 U 盘上，到时挂载那个 U 盘即可。
 
 用安卓手机或 USB 网卡联网的话不需要这一步。
 

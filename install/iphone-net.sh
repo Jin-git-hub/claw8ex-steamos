@@ -2,8 +2,9 @@
 # Starts the iPhone pairing daemon (usbmuxd) on the freshly installed SteamOS 3.8.14,
 # which ships the client tools but not the daemon. Nothing is installed into the
 # system: the package is unpacked under /home/deck/usbmuxd-tmp and run from there.
-# Put this file and usbmuxd.pkg.tar.zst (see docs/01-usb.md) on a second USB stick, mount it, then:
-# Usage:  sudo bash /mnt/iphone-net.sh
+# Put this file and usbmuxd.pkg.tar.zst (see docs/01-usb.md) into the installer stick's "efi" partition, then on
+# the handheld:  sudo mount /dev/sda2 /mnt && sudo bash /mnt/iphone-net.sh && sudo umount /mnt
+# The daemon is gone after a reboot: pair, get online and update in the same boot.
 set -e
 SRC="$(cd "$(dirname "$0")" && pwd)"
 DST=/home/deck/usbmuxd-tmp

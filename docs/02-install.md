@@ -110,20 +110,28 @@ sudo dmesg -n 1
 
 ### 用 iPhone（实测）
 
-需要第 1 步第 5 节准备的那个小 U 盘。
+需要第 1 步第 5 节放进安装 U 盘的那两个文件。掌机只有两个 USB-C 口，键盘占一个，所以 U 盘和 iPhone 要轮流插在另一个口上。
+
+**先启动配对服务。** 插上安装 U 盘，等 5 秒：
 
 ```bash
-sudo mount /dev/sda1 /mnt          # 小 U 盘，盘名以 lsblk 为准
+sudo mount /dev/sda2 /mnt
 sudo bash /mnt/iphone-net.sh
 sudo umount /mnt
 ```
 
-脚本会把 `usbmuxd` 解压到 `/home/deck/usbmuxd-tmp` 并启动它，不往系统里安装任何东西。看到 `OK: usbmuxd is running` 后拔掉小 U 盘，在那个口插上 iPhone：
+第二条应该显示 `OK: usbmuxd is running`。如果 `mount` 说找不到 `/dev/sda2`，用 `lsblk` 看 U 盘实际叫什么。
+
+脚本只做一件事：把 `usbmuxd` 解压到 `/home/deck/usbmuxd-tmp` 并启动它，不往系统里安装任何东西。
+
+**再换上 iPhone。** 拔掉 U 盘，在那个口插上 iPhone：
 
 1. iPhone 上打开 设置 → 个人热点 → 允许其他人加入
 2. 用**能传数据**的线连接掌机，保持 iPhone 解锁亮屏
-3. iPhone 弹出"要信任此电脑吗"，点信任
-4. 掌机上确认配对：`idevicepair pair`，应显示 `SUCCESS`
+3. iPhone 弹出"要信任此电脑吗"，点信任，输入锁屏密码。没有弹出就在掌机上敲 `idevicepair pair`
+4. 再敲一遍 `idevicepair pair`，应显示 `SUCCESS: Paired with device`
+
+> **这个服务是临时启动的，掌机一重启就没了。** 配对、联网、下面第 8 节的升级，要在这一次开机里做完，中间不要关机或重启。不得不重启的话，把上面的步骤重做一遍。
 
 ### 用安卓手机或 USB 网卡（未实测）
 
